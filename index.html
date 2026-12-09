@@ -1,35 +1,131 @@
 
-🚘 کاروین
-بازار هوشمند خودرو و خدمات ایران
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>کاروین | بازار هوشمند خودرو</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:tahoma;background:#f3f5f8;color:#202b3c}
+header{background:#10233f;color:white;padding:22px 15px;text-align:center}
+header h1{margin:0;color:#ffbd35;font-size:30px}
+header p{margin:10px 0 0}
+nav{display:flex;justify-content:center;gap:18px;padding:15px;background:#fff;flex-wrap:wrap}
+nav a{color:#10233f;text-decoration:none;font-weight:bold}
+.container{max-width:950px;margin:25px auto;padding:15px}
+.hero{background:#10233f;color:white;padding:35px 20px;text-align:center;border-radius:15px}
+.hero h2{color:#ffbd35}
+.btn{display:inline-block;background:#ffbd35;color:#10233f;padding:12px 20px;border:0;border-radius:8px;font-weight:bold;cursor:pointer;margin:8px}
+.box{background:white;padding:20px;margin-top:20px;border-radius:12px;box-shadow:0 2px 10px #ddd}
+input,select{width:100%;padding:13px;margin:8px 0;border:1px solid #ddd;border-radius:7px;font-size:15px}
+.car{background:white;padding:15px;border-radius:10px;margin-top:12px;border:1px solid #ddd}
+.price{color:#087b48;font-weight:bold}
+footer{text-align:center;background:#10233f;color:white;padding:25px;margin-top:35px}
+</style>
+</head>
+<body>
 
-صفحه اصلی
-جستجوی خودرو
-ثبت آگهی
-آگهی‌ها
-به کاروین خوش آمدید
-خرید و فروش خودرو، آسان و مطمئن
+<header>
+<h1>🚘 کاروین</h1>
+<p>بازار هوشمند خودرو و خدمات ایران</p>
+</header>
 
-ثبت آگهی خودرو
-🔎 جستجوی خودرو
-نام خودرو را وارد کنید؛ مثلاً پراید یا پژو
- جستجو نمایش همه
-📝 ثبت آگهی خودرو
-نام خودرو (مثلاً پژو ۲۰۶)
- 
-مدل و سال ساخت
- 
-قیمت (تومان)
- 
-شهر
- 
-شماره تماس
- ثبت آگهی
-آگهی‌های این نسخه آزمایشی در حافظه همین مرورگر ذخیره می‌شوند.
+<nav>
+<a href="#home">صفحه اصلی</a>
+<a href="#search">جستجوی خودرو</a>
+<a href="#register">ثبت آگهی</a>
+<a href="#ads">آگهی‌ها</a>
+</nav>
 
-🚗 آگهی‌های خودرو
-آگهی خودرویی پیدا نشد.
+<div class="container">
 
-کاروین 🚘
-بازار هوشمند خودرو و خدمات ایران
+<section class="hero" id="home">
+<h2>به کاروین خوش آمدید</h2>
+<p>خرید و فروش خودرو، آسان و مطمئن</p>
+<a class="btn" href="#register">ثبت آگهی خودرو</a>
+<a class="btn" href="#search">جستجوی خودرو</a>
+</section>
 
-تجربه‌ای آسان‌تر در خرید و فروش خودرو
+<section class="box" id="search">
+<h2>🔎 جستجوی خودرو</h2>
+<input id="searchName" placeholder="نام خودرو را وارد کنید">
+<button class="btn" onclick="searchCars()">جستجو</button>
+</section>
+
+<section class="box" id="register">
+<h2>📝 ثبت آگهی خودرو</h2>
+<form id="carForm">
+<input id="name" placeholder="نام خودرو (مثلاً پژو ۲۰۶)" required>
+<input id="model" placeholder="مدل و سال ساخت" required>
+<input id="price" type="number" placeholder="قیمت (تومان)" required>
+<input id="city" placeholder="شهر" required>
+<input id="phone" type="tel" placeholder="شماره تماس" required>
+<button class="btn" type="submit">ثبت آگهی</button>
+</form>
+<p id="message"></p>
+</section>
+
+<section class="box" id="ads">
+<h2>🚗 آگهی‌های خودرو</h2>
+<div id="carList">هنوز آگهی خودرویی ثبت نشده است.</div>
+</section>
+
+</div>
+
+<footer>
+<h3>🚘 کاروین</h3>
+<p>بازار هوشمند خودرو و خدمات ایران</p>
+<p>تجربه‌ای آسان‌تر در خرید و فروش خودرو</p>
+</footer>
+
+<script>
+let cars=JSON.parse(localStorage.getItem("karovinCars")||"[]");
+
+function showCars(list=cars){
+const area=document.getElementById("carList");
+if(!list.length){
+area.innerHTML="آگهی خودرویی پیدا نشد.";
+return;
+}
+area.innerHTML=list.map(c=>`
+<div class="car">
+<h3>${escapeHTML(c.name)}</h3>
+<p>مدل و سال ساخت: ${escapeHTML(c.model)}</p>
+<p class="price">قیمت: ${Number(c.price).toLocaleString("fa-IR")} تومان</p>
+<p>شهر: ${escapeHTML(c.city)}</p>
+<p>تماس: ${escapeHTML(c.phone)}</p>
+</div>`).join("");
+}
+
+function escapeHTML(value){
+return String(value).replace(/[&<>"']/g,s=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[s]));
+}
+
+document.getElementById("carForm").addEventListener("submit",function(e){
+e.preventDefault();
+const car={
+name:document.getElementById("name").value.trim(),
+model:document.getElementById("model").value.trim(),
+price:document.getElementById("price").value,
+city:document.getElementById("city").value.trim(),
+phone:document.getElementById("phone").value.trim()
+};
+cars.unshift(car);
+localStorage.setItem("karovinCars",JSON.stringify(cars));
+showCars();
+this.reset();
+document.getElementById("message").textContent="آگهی با موفقیت ثبت شد.";
+});
+
+function searchCars(){
+const q=document.getElementById("searchName").value.trim().toLowerCase();
+showCars(cars.filter(c=>c.name.toLowerCase().includes(q)));
+}
+showCars();
+</script>
+
+</body>
+</html>
